@@ -515,9 +515,14 @@ with tab_logs:
                 with col_ls:
                     selected_stream = st.selectbox("Select Log Stream (Latest 10)", stream_names)
                     
+                st.markdown("**📌 Fetch Configuration:**")
                 col_fetch_btn, col_lines = st.columns([3, 7])
                 with col_fetch_btn:
-                    limit_lines = st.slider("Max Log lines to fetch", 10, 100, 30)
+                    limit_lines = st.slider(
+                        "Max Log lines to fetch", 
+                        10, 100, 30,
+                        help="Range: 10–100 lines. Lower values (10–30) are faster; higher values (50–100) provide more context for analysis."
+                    )
                 
                 if selected_stream:
                     # Fetch logs button
